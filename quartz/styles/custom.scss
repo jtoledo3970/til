@@ -1,3 +1,221 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// Give long multi-line TIL note titles breathing room in desktop Explorer too
+.explorer-content ul.explorer-ul li.nav-file > a {
+  display: block;
+  padding: 0.25rem 0;
+  line-height: 1.35;
+}
+
+@media all and ($mobile) {
+  html.mobile-no-scroll {
+    overflow: hidden;
+  }
+
+  .page > #quartz-body .sidebar.left:has(.explorer) {
+    z-index: 10;
+    min-height: 4rem;
+    padding: 0.75rem 0;
+    gap: 0.65rem;
+    align-items: center;
+    border-bottom: 1px solid var(--lightgray);
+
+    // Hide empty Flex wrapper left by desktop-only toolbar items (e.g. reader-mode)
+    .flex-component > div:has(> .desktop-only) {
+      display: none;
+    }
+
+    .page-title {
+      font-size: 1.2rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      overflow-wrap: normal;
+
+      a {
+        overflow-wrap: normal;
+      }
+    }
+
+    .darkmode {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+
+      &:hover,
+      &:active {
+        background-color: var(--highlight);
+      }
+
+      svg {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+
+  .explorer {
+    align-self: center;
+    margin: 0;
+
+    &.collapsed,
+    &:not(.collapsed) {
+      flex: 0 0 36px;
+    }
+
+    .mobile-explorer {
+      position: relative;
+      z-index: 101;
+      width: 36px;
+      height: 36px;
+      padding: 6px;
+      margin: 0;
+      border-radius: 6px;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.15s ease;
+
+      &:hover,
+      &:active {
+        background-color: var(--highlight);
+      }
+
+      .lucide-menu {
+        width: 22px;
+        height: 22px;
+        stroke: var(--darkgray);
+
+        line {
+          transform-box: view-box;
+          transform-origin: 12px 12px;
+          transition:
+            transform 0.2s ease,
+            opacity 0.15s ease;
+        }
+      }
+    }
+
+    &:not(.collapsed) > .mobile-explorer {
+      position: fixed;
+      top: 0.875rem;
+      left: 1rem;
+
+      .lucide-menu {
+        stroke: var(--dark);
+
+        // DOM order in lucide-menu: 1 = middle (y=12), 2 = top (y=6), 3 = bottom (y=18)
+        line:nth-child(1) {
+          opacity: 0;
+          transform: scaleX(0);
+        }
+
+        line:nth-child(2) {
+          transform: rotate(45deg) translateY(6px);
+        }
+
+        line:nth-child(3) {
+          transform: rotate(-45deg) translateY(-6px);
+        }
+      }
+    }
+
+    .explorer-content {
+      padding: 4.75rem 1.25rem 2rem;
+
+      &::before {
+        content: "Notes";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4rem;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        padding: 0 1.25rem 0 4.25rem;
+        font-family: var(--headerFont);
+        font-size: 1rem;
+        font-weight: $boldWeight;
+        letter-spacing: 0.01em;
+        color: var(--dark);
+        background-color: var(--light);
+        border-bottom: 1px solid var(--lightgray);
+      }
+
+      ul.explorer-ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+
+        > li.tree-item {
+          border-bottom: 1px solid var(--lightgray);
+
+          &:has(+ li.overflow-end),
+          &:last-child {
+            border-bottom: none;
+          }
+        }
+
+        li.nav-file > a {
+          display: block;
+          padding: 0.7rem 0.6rem;
+          border-radius: 6px;
+          line-height: 1.4;
+          font-size: 0.95rem;
+          font-weight: $semiBoldWeight;
+          color: var(--darkgray);
+          opacity: 1;
+          transition:
+            background-color 0.15s ease,
+            color 0.15s ease;
+
+          &:hover,
+          &:active,
+          &.active {
+            background-color: var(--highlight);
+            color: var(--secondary);
+          }
+        }
+
+        .folder-container {
+          padding: 0.55rem 0.6rem;
+        }
+      }
+    }
+  }
+}
+
+@media all and (max-width: 480px) {
+  .page > #quartz-body .sidebar.left:has(.explorer) {
+    .search {
+      min-width: 0;
+      flex-grow: 0;
+    }
+
+    .search > .search-button {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 6px;
+      border-color: transparent;
+
+      &:hover,
+      &:active {
+        background-color: var(--highlight);
+      }
+
+      > p {
+        display: none;
+      }
+
+      svg {
+        margin: 0;
+      }
+    }
+  }
+}

@@ -120,6 +120,12 @@ plugins:
     enabled: true
   - source: "@quartz-community/explorer"
     enabled: true
+    options:
+      sort:
+        - folder
+        - by: date
+          direction: desc
+        - title
     layout:
       position: left
       priority: 50
@@ -172,6 +178,7 @@ plugins:
     layout:
       position: left
       priority: 35
+      display: desktop-only
       group: toolbar
   - source: "@quartz-community/breadcrumbs"
     enabled: true
